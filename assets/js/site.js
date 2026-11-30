@@ -742,3 +742,107 @@ if (window.top !== window.self) {
   render(saved);
   if (saved !== 'NZD' && load('setl.currency.picked')) refresh(saved);
 })();
+
+/* Listing enquiries: the "Ask about this place" pop-up on each listing. It saves the
+   visitor's name and email to the listing_enquiries table, which emails the team.
+   "Sent" only shows once the save really worked; otherwise they get our email address. */
+(function () {
+  var dialog = document.querySelector('dialog[data-ask]');
+  if (!dialog) return;
+  var form = dialog.querySelector('form[data-ask-form]');
+  var done = dialog.querySelector('.lst-ask-done');
+  var msg = form.querySelector('.lst-ask-msg');
+  var send = form.querySelector('.lst-ask-send');
+  var fields = form.elements;
+  var checked = [fields.ask_name, fields.ask_email];
+  var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  var mailto = form.getAttribute('data-mailto');
+
+  function open() {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    (done.hidden ? fields.ask_name : done).focus();
+  }
+  function close() {
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  }
+  document.querySelectorAll('[data-ask-open]').forEach(function (button) {
+    button.addEventListener('click', open);
+  });
+  dialog.querySelectorAll('[data-ask-close]').forEach(function (button) {
+    button.addEventListener('click', close);
+  });
+  // A click on the dark area around the box closes it.
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) close();
+  });
+
+  function showError(html, field) {
+    msg.innerHTML = html;
+    msg.hidden = false;
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
+  function clearError() {
+    msg.hidden = true;
+    checked.forEach(function (input) {
+      input.removeAttribute('aria-invalid');
+    });
+  }
+  function finish(email) {
+    done.querySelector('[data-ask-email]').textContent = email;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  }
+  checked.forEach(function (input) {
+    input.addEventListener('input', function () {
+      input.removeAttribute('aria-invalid');
+    });
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    clearError();
+    var name = fields.ask_name.value.trim();
+    var email = fields.ask_email.value.trim();
+    var arrival = fields.ask_arrival.value.trim();
+    if (!name) return showError('Please add your name.', fields.ask_name);
+    if (!EMAIL.test(email)) return showError('Please check your email address.', fields.ask_email);
+    if (fields.hp_leave_empty.value) return finish(email); // a bot filled the hidden field
+
+    send.disabled = true;
+    send.textContent = 'Sending…';
+    fetch(form.dataset.endpoint + '/rest/v1/listing_enquiries', {
+      method: 'POST',
+      headers: {
+        apikey: form.dataset.key,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({
+        listing_id: form.dataset.listingId,
+        listing_title: form.dataset.listingTitle,
+        name: name,
+        email: email,
+        arrival: arrival || null,
+      }),
+    })
+      .then(function (res) {
+        if (res.ok) return finish(email);
+        throw new Error('status ' + res.status);
+      })
+      .catch(function () {
+        showError(
+          'Sorry, that didn&rsquo;t go through. Please email us at <a href="' + mailto + '">hello@setl.nz</a> instead.',
+        );
+      })
+      .then(function () {
+        send.disabled = false;
+        send.textContent = 'Send';
+      });
+  });
+})();
