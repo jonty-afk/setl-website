@@ -37,7 +37,12 @@
     });
   }
   // setl.nz/list-your-room/#full opens straight on the full form.
-  if (/full|photos/.test(location.hash)) showTab('full');
+  function tabFromHash() {
+    if (/full|photos/.test(location.hash)) showTab('full');
+    else if (/quick/.test(location.hash)) showTab('quick');
+  }
+  tabFromHash();
+  window.addEventListener('hashchange', tabFromHash);
 
   // ------------------------------------------------------------- helpers
   function value(form, name) {
@@ -223,6 +228,10 @@
   full.addEventListener('change', preview);
   preview();
 
+  function joinList(items) {
+    return items.length > 1 ? items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1] : items[0];
+  }
+
   // "Write it for me": a plain first draft from what they've picked, for people who
   // don't like writing. They can change it.
   full.querySelector('[data-write]').addEventListener('click', function () {
@@ -244,12 +253,20 @@
     var bath = value(full, 'bathroom');
     if (bath) parts.push(bath === 'private' ? 'The room has its own bathroom.' : 'The bathroom is shared.');
     var feats = checkedValues(full, 'features');
-    if (feats.length) {
-      var names = [];
-      for (var i = 0; i < feats.length; i++) names.push(FEATURE[feats[i]].toLowerCase().replace('wi-fi', 'Wi-Fi'));
-      var list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
-      parts.push('There is ' + list + '.');
+    var HAS = {
+      wifi: 'Wi-Fi', laundry: 'a laundry', parking: 'parking', heating: 'heating',
+      'study-desk': 'a study desk', vegetarian: 'a vegetarian kitchen', garden: 'a garden'
+    };
+    var NEAR = { 'near-bus': 'a bus or train', 'near-campus': 'a campus' };
+    var has = [];
+    var near = [];
+    for (var i = 0; i < feats.length; i++) {
+      if (HAS[feats[i]]) has.push(HAS[feats[i]]);
+      if (NEAR[feats[i]]) near.push(NEAR[feats[i]]);
     }
+    if (has.length) parts.push('It has ' + joinList(has) + '.');
+    if (near.length) parts.push('It is close to ' + joinList(near) + '.');
+    if (feats.indexOf('quiet') !== -1) parts.push('It is a quiet home.');
     var suits = value(full, 'suits');
     if (suits === 'women') parts.push('This place is for women only.');
     if (suits === 'men') parts.push('This place is for men only.');

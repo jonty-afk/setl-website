@@ -3752,6 +3752,7 @@ body.inner .site-header .site-nav a.nav-cta:hover {
 .lr-hero {
   position: relative;
   overflow: hidden;
+  overflow: clip; /* clip, not hidden, so the headline can stay in view beside the long form */
   padding: calc(var(--header-h) + 56px) 0 96px;
   color: #fff;
   background:
@@ -4634,4 +4635,8 @@ body.inner .site-header .site-nav a.nav-cta:hover {
   .lr-done {
     animation: none;
   }
+}
+/* Anything the list-your-room script hides stays hidden, whatever its display style. */
+.lr-panel [hidden] {
+  display: none !important;
 }
