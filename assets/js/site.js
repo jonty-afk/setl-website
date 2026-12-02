@@ -846,3 +846,30 @@ if (window.top !== window.self) {
       });
   });
 })();
+
+// Listing cards: arrows for mouse users, and a "2 / 5" counter. Touch and trackpads just swipe.
+(function () {
+  document.querySelectorAll('.lst-media').forEach(function (media) {
+    var track = media.querySelector('.lst-swipe');
+    if (!track) return;
+    var total = track.children.length;
+    var count = media.querySelector('[data-count]');
+    var arrows = media.querySelectorAll('.lst-arrow');
+    function index() {
+      return Math.round(track.scrollLeft / (track.clientWidth || 1));
+    }
+    track.addEventListener('scroll', function () {
+      var i = index();
+      if (count) count.textContent = i + 1 + ' / ' + total;
+      arrows[0].hidden = i <= 0;
+      arrows[1].hidden = i >= total - 1;
+    }, { passive: true });
+    arrows.forEach(function (arrow) {
+      arrow.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        track.scrollTo({ left: (index() + Number(arrow.dataset.step)) * track.clientWidth, behavior: 'smooth' });
+      });
+    });
+  });
+})();
