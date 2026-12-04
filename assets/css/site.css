@@ -5112,6 +5112,14 @@ body.inner .nav-glow-word::after {
 .lst-gallery--3 {
   grid-template-columns: 2fr 1fr;
 }
+.lst-gallery.lst-gallery--1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: clamp(240px, 45vw, 460px);
+}
+.lst-gallery--1 .lst-tile--main {
+  grid-column: auto;
+  grid-row: auto;
+}
 .lst-more-photos {
   position: absolute;
   inset: 0;
