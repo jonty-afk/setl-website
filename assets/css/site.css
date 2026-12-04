@@ -319,6 +319,18 @@ body.inner .site-header .nav-cta {
     radial-gradient(700px 480px at -4% 96%, rgba(1, 16, 80, 0.55), transparent 70%),
     linear-gradient(162deg, #0a5bff 0%, #0846cc 55%, #062f9a 100%);
 }
+/* On computers the blue fills the whole first screen, so the dark section
+   below never peeks in before the visitor scrolls. The words and phones sit
+   in the middle of it. */
+@media (min-width: 1041px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
 .hero-bg {
   position: absolute;
   inset: 0;
@@ -5522,4 +5534,523 @@ body.inner .nav-glow-word::after {
 /* No hover zoom inside the swipe track: scaled photos would bleed into each other. */
 .lst-card:hover .lst-swipe img {
   transform: none;
+}
+
+/* --------------------------------------------------------- photo viewer */
+/* Listing photos open here, full screen, instead of in a new tab (site.js builds it). */
+html.pv-lock {
+  overflow: hidden;
+}
+.pv-hide img {
+  opacity: 0;
+}
+.pv {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  color: #fff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pv[hidden] {
+  display: none;
+}
+.pv-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 5, 12, 0.86);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(24px) saturate(120%);
+  opacity: var(--pv-fade, 1);
+}
+/* The photo's own colours, blown up and blurred, glowing behind it. */
+.pv-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: calc(var(--pv-fade, 1) * 0.7);
+}
+.pv-ambient img {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  object-fit: cover;
+  filter: blur(80px) saturate(170%) brightness(0.75);
+  transform: translateZ(0);
+}
+.pv-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1800px;
+  touch-action: none;
+  cursor: zoom-out;
+}
+.pv-img {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  clip-path: inset(0px 0px round 14px);
+  cursor: grab;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+.pv-img:active {
+  cursor: grabbing;
+}
+
+/* Controls: small glass buttons. */
+.pv-btn,
+.pv-count,
+.pv-thumbs {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 30px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+.pv-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  opacity: var(--pv-fade, 1);
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+.pv-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pv-btn:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.14) 100%);
+}
+.pv-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.pv-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.pv-close {
+  top: 16px;
+  right: 16px;
+}
+.pv-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+}
+.pv-nav:not(:disabled):hover {
+  transform: translateY(-50%) scale(1.08);
+}
+.pv-prev {
+  left: 24px;
+}
+.pv-next {
+  right: 24px;
+}
+.pv-count {
+  position: absolute;
+  top: 22px;
+  left: 20px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  opacity: var(--pv-fade, 1);
+}
+.pv-cap {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  width: min(640px, 90vw);
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  opacity: var(--pv-fade, 1);
+  pointer-events: none;
+}
+.pv-thumbs {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  display: flex;
+  gap: 6px;
+  max-width: min(720px, 92vw);
+  padding: 6px;
+  border-radius: 18px;
+  transform: translateX(-50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+  opacity: var(--pv-fade, 1);
+}
+.pv-thumbs::-webkit-scrollbar {
+  display: none;
+}
+.pv-thumb {
+  flex: none;
+  width: 64px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  opacity: 0.45;
+  transform: scale(0.92);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.85, 0.2, 1), box-shadow 0.3s ease;
+}
+.pv-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.pv-thumb:hover {
+  opacity: 0.8;
+}
+.pv-thumb.is-on {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 0 0 2px #fff, 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+.pv-thumb:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .pv-close {
+    top: 10px;
+    right: 10px;
+  }
+  .pv-count {
+    top: 16px;
+    left: 12px;
+  }
+  .pv-cap {
+    bottom: 84px;
+    font-size: 13px;
+  }
+  .pv-thumbs {
+    bottom: 14px;
+  }
+  .pv-thumb {
+    width: 52px;
+    height: 40px;
+  }
+}
+/* Phones and tablets swipe; the side arrows are for mouse users. */
+@media (hover: none) {
+  .pv-nav {
+    display: none;
+  }
+}
+/* Cheaper look for slower devices and for visitors who asked for less see-through. */
+html[data-glass='lite'] .pv-ambient,
+html[data-glass='none'] .pv-ambient {
+  display: none;
+}
+html[data-glass='lite'] .pv-shade {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(3, 5, 12, 0.94);
+}
+html[data-glass='none'] .pv-shade {
+  background: rgb(3, 5, 12);
+}
+html[data-glass='none'] :is(.pv-btn, .pv-count, .pv-thumbs) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ------------------------------------------------------------ liquid glass */
+/* glass.js sets html[data-glass] to full, lite or none for each device.
+   full: forms, the hero buttons, city chips, promise cards, plus the listings filters and steps, are see-through glass.
+   lite: the same shapes and shine without the blur (cheap phones, Data Saver).
+   none: solid colours. The top bar and the phone menu stay as they are in every level. */
+
+/* Glossy solid buttons (not the one in the top bar, which stays as it was). */
+html:is([data-glass='full'], [data-glass='lite']) .btn-primary:not(.nav-cta) {
+  background: linear-gradient(180deg, #3b7cff 0%, #0a5bff 52%, #0750e6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 20, 90, 0.25),
+    0 8px 24px rgba(10, 91, 255, 0.32);
+}
+html:is([data-glass='full'], [data-glass='lite']) .btn-primary:not(.nav-cta):hover {
+  background: linear-gradient(180deg, #2f70f5 0%, #0846cc 100%);
+}
+
+/* "Get early access" on blue: frosted white glass. */
+html:is([data-glass='full'], [data-glass='lite']) .btn-light {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.82) 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(10, 60, 200, 0.14),
+    0 10px 30px rgba(2, 20, 80, 0.28);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+}
+
+/* "See listings" and the outline buttons on blue: clear glass with a bright rim. */
+html:is([data-glass='full'], [data-glass='lite']) .btn-listings,
+html:is([data-glass='full'], [data-glass='lite']) .btn-ghost,
+html:is([data-glass='full'], [data-glass='lite']) .pill {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.12) 100%),
+    rgba(6, 40, 140, 0.28);
+  border-color: transparent;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.5),
+    inset 0 2px 1px -1px rgba(255, 255, 255, 0.7),
+    inset 0 -6px 14px -8px rgba(255, 255, 255, 0.35),
+    0 10px 28px rgba(2, 14, 60, 0.22);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+html:is([data-glass='full'], [data-glass='lite']) .btn-listings:hover,
+html:is([data-glass='full'], [data-glass='lite']) .btn-ghost:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0.18) 100%),
+    rgba(6, 40, 140, 0.32);
+}
+
+/* City chips: glass pills, with a soft blue glow behind them so the glass has something to show. */
+html:is([data-glass='full'], [data-glass='lite']) .coverage {
+  background:
+    radial-gradient(420px 220px at 30% 62%, color-mix(in srgb, var(--blue) 22%, transparent), transparent 70%),
+    radial-gradient(380px 220px at 72% 78%, rgba(120, 90, 255, 0.16), transparent 70%),
+    var(--bg-soft);
+}
+html:is([data-glass='full'], [data-glass='lite']) .chip {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.45) 100%);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(10, 40, 120, 0.06),
+    0 8px 24px rgba(10, 40, 120, 0.1);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+@media (prefers-color-scheme: dark) {
+  html:is([data-glass='full'], [data-glass='lite']) .chip {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%),
+      rgba(13, 20, 36, 0.45);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  html:is([data-glass='full'], [data-glass='lite']) .chip--soon {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Promise cards on the dark band: glass edges. */
+html:is([data-glass='full'], [data-glass='lite']) .promise {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.06) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 20px 50px rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* Forms on blue (early access, employers, partners): the form is a glass card, fields are glass. */
+html:is([data-glass='full'], [data-glass='lite']) .ea-form {
+  padding: 26px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.1) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 30px 70px rgba(2, 14, 60, 0.3);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+@media (max-width: 760px) {
+  html:is([data-glass='full'], [data-glass='lite']) .ea-form {
+    padding: 18px;
+    border-radius: 24px;
+  }
+}
+html:is([data-glass='full'], [data-glass='lite']) .ea-field input,
+html:is([data-glass='full'], [data-glass='lite']) .ea-field select,
+html:is([data-glass='full'], [data-glass='lite']) .ea-field textarea {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -8px 16px -12px rgba(255, 255, 255, 0.3);
+}
+html:is([data-glass='full'], [data-glass='lite']) .ea-field input:focus,
+html:is([data-glass='full'], [data-glass='lite']) .ea-field select:focus,
+html:is([data-glass='full'], [data-glass='lite']) .ea-field textarea:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* List-your-room panel on blue: frosted glass, so the blue glows through the edges. */
+html:is([data-glass='full'], [data-glass='lite']) .lr-panel {
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 2px 0 #fff,
+    0 40px 100px rgba(2, 18, 70, 0.45);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+}
+html:is([data-glass='full'], [data-glass='lite']) .lr-tabs {
+  background: rgba(10, 60, 200, 0.07);
+  box-shadow: inset 0 1px 2px rgba(10, 40, 120, 0.08);
+}
+html:is([data-glass='full'], [data-glass='lite']) .lr-tab[aria-selected='true'] {
+  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.85) 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(10, 24, 60, 0.08), 0 8px 24px rgba(10, 24, 60, 0.1);
+}
+@media (prefers-color-scheme: dark) {
+  html:is([data-glass='full'], [data-glass='lite']) .lr-panel {
+    background: linear-gradient(170deg, rgba(20, 28, 48, 0.82) 0%, rgba(13, 20, 36, 0.7) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 40px 100px rgba(0, 0, 0, 0.55);
+  }
+  html:is([data-glass='full'], [data-glass='lite']) .lr-tabs {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  html:is([data-glass='full'], [data-glass='lite']) .lr-tab[aria-selected='true'] {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ---- Listings: glass on the trust points, filter buttons and steps only (listing cards and listing pages stay as they were) ---- */
+
+/* The light glass recipe shared by the pieces below. */
+html:is([data-glass='full'], [data-glass='lite']) :is(.lst-trust li, .lst-tabs label, .lst-steps li) {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.5) 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(10, 40, 120, 0.05),
+    0 10px 30px rgba(10, 40, 120, 0.09);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+@media (prefers-color-scheme: dark) {
+  html:is([data-glass='full'], [data-glass='lite']) :is(.lst-trust li, .lst-tabs label, .lst-steps li) {
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%),
+      rgba(13, 20, 36, 0.5);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+      0 14px 36px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Trust points: small glass pills. */
+html:is([data-glass='full'], [data-glass='lite']) .lst-trust {
+  gap: 10px;
+}
+html:is([data-glass='full'], [data-glass='lite']) .lst-trust li {
+  padding: 8px 14px 8px 11px;
+  border-radius: 999px;
+}
+
+/* Filter tabs: glass pills; the chosen one is solid and glossy. */
+html:is([data-glass='full'], [data-glass='lite']) .lst-tabs label {
+  padding: 10px 18px;
+}
+html:is([data-glass='full'], [data-glass='lite']) .lst-tabs label:hover {
+  border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+}
+html:is([data-glass='full'], [data-glass='lite']) .lst-tabs label span {
+  background: color-mix(in srgb, var(--blue) 14%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+html:is([data-glass='full'], [data-glass='lite']) #lst-all:checked ~ .lst-bar label[for='lst-all'],
+html:is([data-glass='full'], [data-glass='lite']) #lst-room:checked ~ .lst-bar label[for='lst-room'],
+html:is([data-glass='full'], [data-glass='lite']) #lst-stay:checked ~ .lst-bar label[for='lst-stay'] {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(180deg, #3b7cff 0%, #0a5bff 52%, #0750e6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 20, 90, 0.25),
+    0 8px 22px rgba(10, 91, 255, 0.32);
+}
+html:is([data-glass='full'], [data-glass='lite']) #lst-all:checked ~ .lst-bar label[for='lst-all'] span,
+html:is([data-glass='full'], [data-glass='lite']) #lst-room:checked ~ .lst-bar label[for='lst-room'] span,
+html:is([data-glass='full'], [data-glass='lite']) #lst-stay:checked ~ .lst-bar label[for='lst-stay'] span {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* How it works: glass step cards with a glossy number. */
+html:is([data-glass='full'], [data-glass='lite']) .lst-steps li {
+  padding: 20px;
+  border-radius: 20px;
+}
+html:is([data-glass='full'], [data-glass='lite']) .lst-step-n {
+  background: linear-gradient(180deg, #3b7cff 0%, #0a5bff 52%, #0750e6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(10, 91, 255, 0.35);
+}
+
+/* ---- lite: same look, no blur, and the see-through parts a little more solid ---- */
+
+html[data-glass='lite'] :is(.btn-light, .btn-listings, .btn-ghost, .pill, .chip, .promise, .ea-form, .lr-panel, .lst-trust li, .lst-tabs label, .lst-steps li) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-glass='lite'] .lr-panel {
+  background: var(--card);
+}
+
+/* ---- none: solid colours, no blur anywhere ---- */
+
+html[data-glass='none'] *,
+html[data-glass='none'] *::before,
+html[data-glass='none'] .lst-ask::backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-glass='none'] .site-header.is-solid,
+html[data-glass='none'] body.inner .site-header,
+html[data-glass='none'] .site-header.menu-open {
+  background: var(--bg);
+}
+@media (max-width: 1120px) {
+  html[data-glass='none'] .site-nav {
+    background: var(--bg);
+  }
+}
+html[data-glass='none'] .pill,
+html[data-glass='none'] .btn-ghost {
+  background: rgba(255, 255, 255, 0.16);
 }
