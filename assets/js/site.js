@@ -7,8 +7,54 @@ if (window.top !== window.self) {
   }
 }
 
-// SETL website: a few small behaviours. No tracking. The only outside request is the exchange-rate
-// lookup, and only after a visitor picks a currency themselves.
+// Agent links. An education agent shares setl.nz/?ref=<their code>. We keep that code (only the
+// code, nothing about the visitor) on this device for 30 days, so an early-access sign-up can be
+// counted for that agent, and note one visit per browser session so we can see a link is used.
+// A newer agent link replaces an older one. None of this can stop a page or a sign-up working.
+(function () {
+  var KEY = 'setl.ref';
+  var KEEP_MS = 30 * 24 * 60 * 60 * 1000;
+  var CODE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  var valid = function (code) {
+    return typeof code === 'string' && code.length >= 2 && code.length <= 40 && CODE.test(code);
+  };
+
+  // The code of the agent who sent this visitor, or null. Used by the early-access form.
+  window.setlAgentCode = function () {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && valid(saved.code) && Date.now() - saved.at < KEEP_MS) return saved.code;
+    } catch (e) {}
+    return null;
+  };
+
+  var code = '';
+  try {
+    code = (new URLSearchParams(window.location.search).get('ref') || '').trim().toLowerCase();
+  } catch (e) {}
+  if (!valid(code)) return;
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify({ code: code, at: Date.now() }));
+  } catch (e) {}
+
+  var api = document.body && document.body.getAttribute('data-api');
+  var key = document.body && document.body.getAttribute('data-api-key');
+  if (!api || !key || !window.fetch) return;
+  try {
+    if (window.sessionStorage.getItem(KEY) === code) return;
+    window.sessionStorage.setItem(KEY, code);
+  } catch (e) {}
+  fetch(api + '/rest/v1/agent_visits', {
+    method: 'POST',
+    headers: { apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ agent_code: code, page: window.location.pathname.slice(0, 200) }),
+    keepalive: true,
+  }).catch(function () {});
+})();
+
+// SETL website: a few small behaviours. No tracking or cookies. Outside requests: the exchange-rate
+// lookup, only after a visitor picks a currency themselves; and the forms, which send what the
+// visitor typed (plus an agent's code if they came through an agent's link, see above).
 (function () {
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.nav-toggle');
@@ -248,6 +294,15 @@ if (window.top !== window.self) {
 
       button.disabled = true;
       button.textContent = 'Joining…';
+      var signUp = {
+        name: name,
+        email: email,
+        city: form.elements.city.value || null,
+        flying: form.elements.flying.value || null,
+      };
+      // Only sent when the visitor came through an agent's link (see "Agent links" at the top).
+      var agent = typeof window.setlAgentCode === 'function' ? window.setlAgentCode() : null;
+      if (agent) signUp.agent_code = agent;
       fetch(form.dataset.endpoint + '/rest/v1/early_access', {
         method: 'POST',
         headers: {
@@ -255,12 +310,7 @@ if (window.top !== window.self) {
           'Content-Type': 'application/json',
           Prefer: 'return=minimal',
         },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          city: form.elements.city.value || null,
-          flying: form.elements.flying.value || null,
-        }),
+        body: JSON.stringify(signUp),
       })
         .then(function (res) {
           // 409 means this email is already on the list: that's a success too.
