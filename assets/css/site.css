@@ -6054,3 +6054,9 @@ html[data-glass='none'] .pill,
 html[data-glass='none'] .btn-ghost {
   background: rgba(255, 255, 255, 0.16);
 }
+
+/* A founder's photo: a bit larger than the initials circle, with no ring around it. */
+img.founder-photo {
+  width: 112px;
+  height: 112px;
+}
