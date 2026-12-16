@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160">
+<defs>
+<radialGradient id="blue" cx=".29" cy=".21" r=".84"><stop stop-color="#bdeaff"/><stop offset=".31" stop-color="#498fff"/><stop offset=".62" stop-color="#0a5bff"/><stop offset=".92" stop-color="#032790"/><stop offset="1" stop-color="#5e9eff"/></radialGradient>
+<radialGradient id="gold" cx=".29" cy=".21" r=".84"><stop stop-color="#fffef3"/><stop offset=".35" stop-color="#ffe4a0"/><stop offset=".75" stop-color="#e9a53d"/><stop offset=".94" stop-color="#b66f1e"/><stop offset="1" stop-color="#ffe39b"/></radialGradient>
+<g id="ball"><path stroke="#eeca7b" stroke-width="1.4" d="M0-250V-31"/><rect x="-6" y="-35" width="12" height="9" rx="2" fill="url(#gold)"/><circle r="29"/><ellipse cx="-13" cy="-17" rx="8" ry="3" transform="rotate(-31 -13 -17)" fill="#fff" opacity=".52"/></g>
+<path id="spark" fill="#ffdb80" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+</defs>
+<use href="#ball" transform="translate(30 49) scale(.55)" fill="url(#gold)"/>
+<use href="#ball" transform="translate(98 110)" fill="url(#blue)"/>
+<g stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9">
+<path id="branch" d="M98 91v38m-5-33 5 5 5-5m0 28-5-5-5 5"/>
+<use href="#branch" transform="rotate(60 98 110)"/><use href="#branch" transform="rotate(120 98 110)"/></g>
+<path d="M150 0V47" stroke="#eeca7b"/>
+<path d="m150 43 6 15 16 1-13 10 5 16-14-10-14 10 5-16-13-10 16-1Z" fill="url(#gold)"/>
+<use href="#ball" transform="translate(192 94) scale(.49)" fill="url(#blue)"/>
+<use href="#spark" x="47" y="102"/><use href="#spark" x="68" y="37"/><use href="#spark" x="151" y="126"/>
+</svg>

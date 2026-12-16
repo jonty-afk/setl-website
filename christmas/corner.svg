@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 100 120">
+<defs>
+<radialGradient id="ice" cx=".3" cy=".2" r=".86"><stop stop-color="#caeeff"/><stop offset=".33" stop-color="#579aff"/><stop offset=".66" stop-color="#135eff"/><stop offset=".92" stop-color="#0836a0"/><stop offset="1" stop-color="#609dff"/></radialGradient>
+<linearGradient id="foil" x2="1" y2=".55"><stop stop-color="#df9f3a"/><stop offset=".45" stop-color="#fff0b0"/><stop offset="1" stop-color="#db9232"/></linearGradient>
+<g id="hook">
+<circle cy="11" r="6.3" fill="#000" opacity=".28"/>
+<circle cy="10" r="5.6" fill="#091125" stroke="url(#foil)" stroke-width="2"/>
+<circle cy="10" r="3.7" stroke="#70461b" stroke-width=".8"/>
+<path d="M-6 0 C-6 -12 5 -11 5 0 C5 6 3 10 0 11" fill="none" stroke="#89500f" stroke-width="3.5"/>
+<path d="M-6 0 C-6 -12 5 -11 5 0 C5 6 3 10 0 11" fill="none" stroke="url(#foil)" stroke-width="2.5"/>
+<path d="M0 10 Q-3 12 0 16 Q3 12 0 10" fill="none" stroke="#ffe5a6" stroke-width="1.4"/>
+</g></defs>
+<use href="#hook" x="21"/><use href="#hook" x="67"/>
+<path d="M21 16v16M67 16v34" stroke="#edc77a" stroke-width="1.45"/>
+<circle cx="21" cy="33" r="2.6" fill="none" stroke="#ffdf90" stroke-width="1.5"/>
+<g transform="translate(0 14)">
+<path fill="url(#foil)" d="m21 22 4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1Z"/>
+<path fill="#fff5cb" d="m21 22 0 15-15-4 11-1Z"/>
+<circle cx="67" cy="38" r="3.3" fill="none" stroke="#edc77a" stroke-width="1.5"/>
+<rect x="61" y="39" width="12" height="8" rx="2" fill="url(#foil)"/>
+<circle cx="67" cy="65" r="21" fill="url(#ice)"/>
+<path d="M51 59q3-9 13-11" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+<path d="M67 75C47 62 61 54 67 62C73 54 87 62 67 75" fill="white"/>
+</g></svg>

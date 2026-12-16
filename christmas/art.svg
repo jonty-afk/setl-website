@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380">
+<defs>
+<radialGradient id="a" cx=".32" cy=".22" r=".8"><stop stop-color="#90ddff"/><stop offset=".33" stop-color="#3288ff"/><stop offset=".68" stop-color="#0650ef"/><stop offset=".9" stop-color="#022780"/><stop offset="1" stop-color="#428eff"/></radialGradient>
+<linearGradient id="b"><stop stop-color="#9d580e"/><stop offset=".24" stop-color="#ffe29a"/><stop offset=".4" stop-color="#fff8de"/><stop offset=".7" stop-color="#db9027"/><stop offset="1" stop-color="#ffe598"/></linearGradient>
+<path id="star" d="M0 -19 Q2 -1 15 0 Q2 1 0 19 Q-2 1 -15 0 Q-2 -1 0 -19" fill="#ffe495"/>
+<filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+<g id="ball"><path stroke="#ffdf94" stroke-width="2" d="M0 -400V-141"/><circle cy="-142" r="10" fill="none" stroke="#ffe196" stroke-width="4"/><rect x="-23" y="-139" rx="6" width="46" height="23" fill="url(#b)"/><circle r="124" fill="url(#a)" stroke="#92bfff"/><path d="M-102 -46Q-68 -120 17 -108Q-48 -100 -102 -46" fill="white" opacity=".75" filter="url(#blur)"/><path d="M-102 53Q-31 160 78 81" fill="none" stroke="#75ccff" stroke-width="4" filter="url(#blur)"/></g>
+</defs>
+<use href="#ball" transform="translate(65 104) scale(.29)"/><use href="#ball" transform="translate(401 176) scale(.36)"/>
+<g transform="translate(231 211)"><use href="#ball"/>
+<g transform="rotate(-9)" stroke="white" fill="none" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M-48 -16l27 -39M48 -16L21 -55M-63 -13H63M-55 -11l10 51q1 9 11 9H34q10 0 11 -9l10 -51"/><path fill="white" stroke="none" d="M0 34C-41 9 -9 -4 0 9C9 -4 41 9 0 34"/></g></g>
+<use href="#star" x="114" y="170"/><use href="#star" x="354" y="75"/><use href="#star" x="375" y="286"/><use href="#star" x="69" y="266"/><use href="#star" x="149" y="336"/>
+</svg>
