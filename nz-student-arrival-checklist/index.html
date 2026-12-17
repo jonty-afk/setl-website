@@ -29,6 +29,7 @@
   <!-- Sets the liquid glass level for this device before the page paints (no inline scripts: CSP). -->
   <script src="/assets/js/glass.js?v=a5235e7025"></script>
   <link rel="stylesheet" href="/assets/css/site.css?v=e3fe810600" />
+<link rel="stylesheet" href="/assets/css/checklist.css" />
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"SETL","url":"https://setl.nz","logo":"https://setl.nz/assets/img/icon-512.png","email":"hello@setl.nz","description":"Arrival help for students and newcomers in Auckland and Hamilton, with more cities soon: airport meet and greet, a confirmed first stay and room finding.","areaServed":"NZ"}
   </script>
@@ -67,30 +68,43 @@
   <div class="container narrow">
     <p class="eyebrow eyebrow--light">Free arrival checklist</p>
     <h1>Arriving in Auckland or Hamilton? Here&rsquo;s your checklist.</h1>
-    <p class="lead">What to sort before you fly, at Auckland Airport, in your first week, and before you pay for a room. Free to use and share.</p>
+    <p class="lead">What to sort before you fly, at Auckland Airport, in your first week, and before you pay for a room. Tick each step as you go. Free to use and share.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
+    <ol class="cl-trip" aria-label="Your arrival, in four stops">
+      <li class="cl-stop cl-l1" data-for="cl-fly"><a href="#cl-fly"><span class="cl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="cl-name">Before you fly</span><span class="cl-count">0 of 5</span></a></li>
+      <li class="cl-stop cl-l2" data-for="cl-airport"><a href="#cl-airport"><span class="cl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M3.8 13.3 6 14l4.6 1.4c1 .3 2.1.4 3.2.3l4.6-.4a2 2 0 0 0 1.8-2.2 2 2 0 0 0-2.2-1.8l-4.4.4-5.4-6.4L6 5l2.4 6.4-3.8.4L3 9.6l-1.2.4z"/></svg></span><span class="cl-name">At the airport</span><span class="cl-count">0 of 3</span></a></li>
+      <li class="cl-stop cl-l3" data-for="cl-week"><a href="#cl-week"><span class="cl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span class="cl-name">First week</span><span class="cl-count">0 of 4</span></a></li>
+      <li class="cl-stop cl-l4" data-for="cl-room"><a href="#cl-room"><span class="cl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><circle cx="12" cy="14" r="2"/><path d="M12 16v3"/></svg></span><span class="cl-name">Your room</span><span class="cl-count">0 of 4</span></a></li>
+    </ol>
+    <div class="cl-progress" aria-live="polite">
+      <p class="cl-score"><span id="cl-done">0</span> of <span id="cl-total">16</span><small>done</small></p>
+      <div class="cl-bar" aria-hidden="true"><span></span></div>
+      <button type="button" class="cl-reset">Start again</button>
+      <p class="cl-done-msg">All done. You&rsquo;re ready for New Zealand.</p>
+    </div>
     <div class="grid grid-2">
-      <article class="card feature reveal">
-        <h3>Before you fly</h3>
-        <ul class="tick-list"><li>Check your student visa and passport, and keep copies on your phone.</li><li>Arrange the insurance your school requires before you leave.</li><li>Book somewhere to stay for your first nights, close to your campus.</li><li>Check your phone is unlocked, so a New Zealand SIM will work.</li><li>Plan how you&rsquo;ll get from Auckland Airport to your first stay. Hamilton is about two hours south by road. Our <a href="/from-the-airport/">airport guide</a> has the routes.</li></ul>
+      <article class="card feature cl-card cl-l1" id="cl-fly">
+        <div class="cl-head"><span class="cl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><h3>Before you fly</h3><span class="cl-count">0 of 5</span></div>
+        <ul class="cl-list"><li><label class="cl-item"><input type="checkbox" id="c1" /><span>Check your student visa and passport, and keep copies on your phone.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c2" /><span>Arrange the insurance your school requires before you leave.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c3" /><span>Book somewhere to stay for your first nights, close to your campus.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c4" /><span>Check your phone is unlocked, so a New Zealand SIM will work.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c5" /><span>Plan how you&rsquo;ll get from Auckland Airport to your first stay. Hamilton is about two hours south by road. Our <a href="/from-the-airport/">airport guide</a> has the routes.</span></label></li></ul>
       </article>
-      <article class="card feature reveal">
-        <h3>At Auckland Airport</h3>
-        <ul class="tick-list"><li>Declare any food, plants or animal products. New Zealand&rsquo;s border rules are strict and fines apply.</li><li>Get a New Zealand SIM.</li><li>In Auckland, get an AT HOP card for buses and trains. In Hamilton, buses use the Bee Card.</li></ul>
+      <article class="card feature cl-card cl-l2" id="cl-airport">
+        <div class="cl-head"><span class="cl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M3.8 13.3 6 14l4.6 1.4c1 .3 2.1.4 3.2.3l4.6-.4a2 2 0 0 0 1.8-2.2 2 2 0 0 0-2.2-1.8l-4.4.4-5.4-6.4L6 5l2.4 6.4-3.8.4L3 9.6l-1.2.4z"/></svg></span><h3>At Auckland Airport</h3><span class="cl-count">0 of 3</span></div>
+        <ul class="cl-list"><li><label class="cl-item"><input type="checkbox" id="c6" /><span>Declare any food, plants or animal products. New Zealand&rsquo;s border rules are strict and fines apply.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c7" /><span>Get a New Zealand SIM.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c8" /><span>In Auckland, get an AT HOP card for buses and trains. In Hamilton, buses use the Bee Card.</span></label></li></ul>
       </article>
-      <article class="card feature reveal">
-        <h3>Your first week</h3>
-        <ul class="tick-list"><li>Tell your school you&rsquo;ve arrived and go to international orientation.</li><li>Open a New Zealand bank account.</li><li>If you plan to work, apply for an IRD number (your tax number) from Inland Revenue.</li><li>Enrol with a doctor (GP) near where you&rsquo;ll live.</li></ul>
+      <article class="card feature cl-card cl-l3" id="cl-week">
+        <div class="cl-head"><span class="cl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><h3>Your first week</h3><span class="cl-count">0 of 4</span></div>
+        <ul class="cl-list"><li><label class="cl-item"><input type="checkbox" id="c9" /><span>Tell your school you&rsquo;ve arrived and go to international orientation.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c10" /><span>Open a New Zealand bank account.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c11" /><span>If you plan to work, apply for an IRD number (your tax number) from Inland Revenue.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c12" /><span>Enrol with a doctor (GP) near where you&rsquo;ll live.</span></label></li></ul>
       </article>
-      <article class="card feature reveal">
-        <h3>Before you pay for a room</h3>
-        <ul class="tick-list"><li>See the room in person, or on a live video call, before you pay anything.</li><li>For a standard tenancy, bond can be no more than four weeks&rsquo; rent, and the landlord must lodge it with Tenancy Services within 23 working days (<a href="https://communitylaw.org.nz/community-law-manual/chapter-26-tenancy-and-housing/rent-bond-and-other-costs/bond-the-landlords-security-against-damage-or-unpaid-rent/" rel="noopener nofollow" target="_blank">Community Law</a>).</li><li>Never pay by gift card, crypto or a transfer to an overseas account.</li><li>Ask for a written tenancy agreement.</li></ul>
+      <article class="card feature cl-card cl-l4" id="cl-room">
+        <div class="cl-head"><span class="cl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><circle cx="12" cy="14" r="2"/><path d="M12 16v3"/></svg></span><h3>Before you pay for a room</h3><span class="cl-count">0 of 4</span></div>
+        <ul class="cl-list"><li><label class="cl-item"><input type="checkbox" id="c13" /><span>See the room in person, or on a live video call, before you pay anything.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c14" /><span>For a standard tenancy, bond can be no more than four weeks&rsquo; rent, and the landlord must lodge it with Tenancy Services within 23 working days (<a href="https://communitylaw.org.nz/community-law-manual/chapter-26-tenancy-and-housing/rent-bond-and-other-costs/bond-the-landlords-security-against-damage-or-unpaid-rent/" rel="noopener nofollow" target="_blank">Community Law</a>).</span></label></li><li><label class="cl-item"><input type="checkbox" id="c15" /><span>Never pay by gift card, crypto or a transfer to an overseas account.</span></label></li><li><label class="cl-item"><input type="checkbox" id="c16" /><span>Ask for a written tenancy agreement.</span></label></li></ul>
       </article>
     </div>
+    <p class="cl-tip">Tap each step as you finish it. Your ticks stay on this device, so you can come back to them.</p>
   </div>
 </section>
 
@@ -158,6 +172,7 @@
   </footer>
 
   <script src="/assets/js/site.js?v=26eaef272e" defer></script>
+<script src="/assets/js/checklist.js" defer></script>
   <!-- Cloudflare Web Analytics: counts visits, no cookies, no personal data -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ef184c55458d4192b7419ffa620f441f"}'></script>
 </body>
