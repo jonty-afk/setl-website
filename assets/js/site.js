@@ -86,6 +86,36 @@ if (window.top !== window.self) {
   }
 })();
 
+// Language button: remembers a choice made on this device (so English sticks for a visitor whose
+// browser is set to another language), and closes the list when you click elsewhere or press Escape.
+(function () {
+  var switcher = document.querySelector('.lang-switch');
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[data-lang]');
+    if (link) {
+      try { window.localStorage.setItem('setl-lang', link.getAttribute('data-lang')); } catch (e) {}
+    }
+    if (switcher && switcher.open && !switcher.contains(event.target)) switcher.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && switcher && switcher.open) {
+      switcher.open = false;
+      var summary = switcher.querySelector('summary');
+      if (summary) summary.focus();
+    }
+  });
+  // Opening the language list closes the phone menu, and the other way round.
+  if (switcher) {
+    switcher.addEventListener('toggle', function () {
+      if (!switcher.open) return;
+      var header = document.querySelector('.site-header');
+      var toggle = document.querySelector('.nav-toggle');
+      if (header) header.classList.remove('menu-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+})();
+
 // Home page on tablets and phones: the hero is taller than it is wide there, so the
 // curve (which stretches to fit its box) would turn into a steep spike through the
 // text. Instead it keeps its natural shape and sits just above the front phone.
@@ -237,14 +267,55 @@ if (window.top !== window.self) {
   if (!forms.length) return;
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
+  // Messages in the language of the page (Hindi, Punjabi and Chinese copies; English otherwise).
+  var MESSAGES = {
+    en: {
+      name: 'Please tell us your name.',
+      email: 'Please check your email address.',
+      joining: 'Joining\u2026',
+      failed: 'Sorry, that didn&rsquo;t go through. Please try again, or email <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>.',
+    },
+    hi: {
+      name: 'कृपया अपना नाम बताएँ।',
+      email: 'कृपया अपना ईमेल पता जाँचें।',
+      joining: 'जुड़ रहे हैं…',
+      failed: 'माफ़ कीजिए, यह नहीं हो पाया। कृपया दोबारा कोशिश करें, या <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a> पर ईमेल करें।',
+    },
+    pa: {
+      name: 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਨਾਮ ਦੱਸੋ।',
+      email: 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਜਾਂਚੋ।',
+      joining: 'ਸ਼ਾਮਲ ਹੋ ਰਹੇ ਹਾਂ…',
+      failed: 'ਮਾਫ਼ ਕਰਨਾ, ਇਹ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a> ’ਤੇ ਈਮੇਲ ਕਰੋ।',
+    },
+    zh: {
+      name: '请告诉我们你的姓名。',
+      email: '请检查你的邮箱地址。',
+      joining: '正在加入…',
+      failed: '抱歉，没有成功。请再试一次，或发邮件到 <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>。',
+    },
+  };
+  var MSG = MESSAGES[document.documentElement.lang] || MESSAGES.en;
+
+  var PA_MONTHS = ['ਜਨਵਰੀ', 'ਫ਼ਰਵਰੀ', 'ਮਾਰਚ', 'ਅਪ੍ਰੈਲ', 'ਮਈ', 'ਜੂਨ', 'ਜੁਲਾਈ', 'ਅਗਸਤ', 'ਸਤੰਬਰ', 'ਅਕਤੂਬਰ', 'ਨਵੰਬਰ', 'ਦਸੰਬਰ'];
+
   function monthOptions(select) {
     var date = new Date();
     date.setDate(1);
     for (var i = 0; i < 12; i++) {
       var label = date.toLocaleDateString('en-NZ', { month: 'long', year: 'numeric' });
       var option = document.createElement('option');
-      option.value = label;
-      option.textContent = label;
+      option.value = label; // always English, so the list the team reads is consistent
+      var pageLang = document.documentElement.lang;
+      if (pageLang === 'pa') {
+        // Some browsers have no Punjabi month names and would print "2027 M01".
+        option.textContent = PA_MONTHS[date.getMonth()] + ' ' + date.getFullYear();
+      } else {
+        try {
+          option.textContent = date.toLocaleDateString(pageLang === 'en' ? 'en-NZ' : pageLang, { month: 'long', year: 'numeric' });
+        } catch (e) {
+          option.textContent = label;
+        }
+      }
       select.appendChild(option);
       date.setMonth(date.getMonth() + 1);
     }
@@ -255,6 +326,7 @@ if (window.top !== window.self) {
     var done = wrap.querySelector('.ea-done');
     var msg = form.querySelector('.ea-msg');
     var button = form.querySelector('.ea-submit');
+    var buttonLabel = button.textContent;
     var nameInput = form.elements.name;
     var emailInput = form.elements.email;
     monthOptions(form.elements.flying);
@@ -288,12 +360,12 @@ if (window.top !== window.self) {
       clearError();
       var name = nameInput.value.trim();
       var email = emailInput.value.trim();
-      if (!name) return showError('Please tell us your name.', nameInput);
-      if (!EMAIL.test(email)) return showError('Please check your email address.', emailInput);
+      if (!name) return showError(MSG.name, nameInput);
+      if (!EMAIL.test(email)) return showError(MSG.email, emailInput);
       if (form.elements.hp_leave_empty.value) return finish(); // a bot filled the hidden field
 
       button.disabled = true;
-      button.textContent = 'Joining…';
+      button.textContent = MSG.joining;
       var signUp = {
         name: name,
         email: email,
@@ -318,13 +390,11 @@ if (window.top !== window.self) {
           throw new Error('status ' + res.status);
         })
         .catch(function () {
-          showError(
-            'Sorry, that didn&rsquo;t go through. Please try again, or email <a href="mailto:hello@setl.nz?subject=SETL%20early%20access">hello@setl.nz</a>.',
-          );
+          showError(MSG.failed);
         })
         .then(function () {
           button.disabled = false;
-          button.textContent = 'Get early access';
+          button.textContent = buttonLabel;
         });
     });
   });

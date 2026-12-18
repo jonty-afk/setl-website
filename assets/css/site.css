@@ -6099,3 +6099,184 @@ html[data-glass='none'] .btn-ghost {
   justify-content: center;
   margin-top: 28px;
 }
+
+/* ------------------------------------------------------------ language switcher */
+
+.lang-switch {
+  position: relative;
+  flex: none;
+}
+.lang-switch summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  list-style: none;
+  opacity: 0.95;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-switch summary::-webkit-details-marker {
+  display: none;
+}
+.lang-switch summary:hover,
+.lang-switch[open] summary {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.16);
+}
+.site-header.is-solid .lang-switch summary:hover,
+.site-header.is-solid .lang-switch[open] summary,
+body.inner .lang-switch summary:hover,
+body.inner .lang-switch[open] summary {
+  background: var(--chip);
+}
+.lang-switch summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.lang-ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 168px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(5, 20, 70, 0.22);
+}
+.lang-menu a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 560;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.lang-menu a:hover {
+  background: var(--chip);
+}
+.lang-menu a[aria-current='true'] {
+  font-weight: 750;
+  color: var(--link);
+}
+@media (min-width: 1121px) {
+  /* Desktop: the button sits after the menu links. */
+  .lang-switch {
+    order: 3;
+    margin-left: -12px;
+  }
+}
+@media (max-width: 1120px) {
+  .lang-switch {
+    margin-right: 0;
+  }
+  .header-wa {
+    margin-right: 0;
+  }
+  .lang-switch summary {
+    padding: 0 10px;
+  }
+}
+
+.footer-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  flex-basis: 100%;
+}
+.footer-langs a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 560;
+}
+.footer-langs a:hover,
+.footer-langs a[aria-current='true'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-color-scheme: dark) {
+  .footer-langs a:hover,
+  .footer-langs a[aria-current='true'] {
+    color: #fff;
+  }
+}
+
+/* ------------------------------------------------------------ Hindi, Punjabi, Chinese */
+/* Devanagari and Gurmukhi have marks above and below the line, so they need more room than the
+   tight English headings, and no negative or wide letter spacing (it breaks joined letters). */
+:lang(hi),
+:lang(pa),
+:lang(zh) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+:lang(hi) :where(h1, h2, h3, h4, p, li, a, span, small, strong, em, label, summary, button, dt, dd, figcaption),
+:lang(pa) :where(h1, h2, h3, h4, p, li, a, span, small, strong, em, label, summary, button, dt, dd, figcaption),
+:lang(zh) :where(h1, h2, h3, h4, p, li, a, span, small, strong, em, label, summary, button, dt, dd, figcaption) {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+:lang(hi) :where(h1, h2, h3, h4),
+:lang(pa) :where(h1, h2, h3, h4) {
+  line-height: 1.32 !important;
+}
+:lang(zh) :where(h1, h2, h3, h4) {
+  line-height: 1.28 !important;
+}
+:lang(hi) :where(p, li, a, summary, label),
+:lang(pa) :where(p, li, a, summary, label) {
+  line-height: 1.6;
+}
+:lang(hi) .brand-word,
+:lang(pa) .brand-word,
+:lang(zh) .brand-word {
+  letter-spacing: 0.22em !important;
+}
+:lang(hi) .brand-word[lang],
+html[lang='hi'] .brand-word,
+html[lang='pa'] .brand-word,
+html[lang='zh'] .brand-word {
+  letter-spacing: 0.22em !important;
+}
+/* The language names stay in their own script whatever page language is shown. */
+.lang-menu a[lang='hi'],
+.lang-menu a[lang='pa'],
+.footer-langs a[lang='hi'],
+.footer-langs a[lang='pa'] {
+  line-height: 1.5 !important;
+}
+
+/* Menu links in Hindi, Punjabi and Chinese stay on one line; the words are longer than English. */
+@media (min-width: 1121px) {
+  html:not([lang='en']) .site-nav {
+    gap: 2px;
+  }
+  html:not([lang='en']) .site-nav a {
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 8px 9px;
+  }
+  html:not([lang='en']) .site-nav .nav-cta {
+    margin-left: 6px;
+    padding: 8px 14px;
+  }
+}
