@@ -254,6 +254,23 @@ html[lang='zh'] body {
 }
 .cn-cta {
   margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.cn-listings-note {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 15px;
+}
+.req-go {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.req-listings {
+  margin-top: 6px;
 }
 .cn-hero-note {
   margin: 16px auto 0;

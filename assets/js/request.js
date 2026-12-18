@@ -1,5 +1,4 @@
-/* "Can't use Google Play? Request here": the short request form on /request/ (every language)
-   and on the page for students in China (/zh/china/). It saves the request to the
+/* The short request form on the page for students in China (/zh/china/). It saves the request to the
    listing_enquiries table, which already emails hello@setl.nz (reply-to the visitor), so no
    new table or backend is needed. Each request is marked with listing_id "request-<page>".
    "Sent" only shows once the save really worked; otherwise the visitor gets our email address.
@@ -76,6 +75,9 @@
         form.hidden = true;
         done.hidden = false;
         done.focus();
+        // After about 3 seconds, take them to the listings (the button stays in case this doesn't run).
+        var next = done.querySelector('a[data-req-redirect]');
+        if (next) setTimeout(function () { window.location.href = next.href; }, 3000);
       })
       .catch(function () {
         showError(text('failed'));
