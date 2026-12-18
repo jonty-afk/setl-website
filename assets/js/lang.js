@@ -14,6 +14,7 @@
       if (code !== 'x-default') alternates[code] = new URL(links[i].href).pathname;
     }
     if (!alternates.hi) return; // this page has no translation
+    var OFFERED = { hi: 1, pa: 1, zh: 1, es: 1, pt: 1, vi: 1, ja: 1, ko: 1, th: 1, id: 1 };
 
     var choice = null;
     try { choice = window.localStorage.getItem('setl-lang'); } catch (e) {}
@@ -29,9 +30,10 @@
         if (base === 'en') break; // English comes first: stay
         // Punjabi written in Shahmukhi (Pakistan, pa-Arab) is not offered: only the Gurmukhi page exists.
         if (base === 'pa') { if (!/^pa-(pk|arab)/.test(tag)) target = 'pa'; }
-        else if (base === 'hi') target = 'hi';
+        else if (base === 'in') target = 'id'; // older code for Indonesian
         // Traditional Chinese (Taiwan, Hong Kong, Macau) is not offered yet: stay in English.
         else if (base === 'zh') { if (!/^zh-(tw|hk|mo|hant)/.test(tag)) target = 'zh'; break; }
+        else if (OFFERED[base] === 1) target = base;
       }
     }
     if (target && alternates[target] && alternates[target] !== location.pathname) {

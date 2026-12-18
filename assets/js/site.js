@@ -267,7 +267,7 @@ if (window.top !== window.self) {
   if (!forms.length) return;
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-  // Messages in the language of the page (Hindi, Punjabi and Chinese copies; English otherwise).
+  // Messages in the language of the page (one per translated copy; English otherwise).
   var MESSAGES = {
     en: {
       name: 'Please tell us your name.',
@@ -293,6 +293,48 @@ if (window.top !== window.self) {
       joining: '正在加入…',
       failed: '抱歉，没有成功。请再试一次，或发邮件到 <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>。',
     },
+    es: {
+      name: 'Por favor, dinos tu nombre.',
+      email: 'Por favor, revisa tu correo electrónico.',
+      joining: 'Uniéndote…',
+      failed: 'Lo sentimos, no se pudo enviar. Inténtalo de nuevo o escribe a <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>.',
+    },
+    pt: {
+      name: 'Por favor, diga seu nome.',
+      email: 'Por favor, confira seu e-mail.',
+      joining: 'Entrando…',
+      failed: 'Desculpe, não deu certo. Tente de novo ou escreva para <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>.',
+    },
+    vi: {
+      name: 'Vui lòng cho chúng tôi biết tên của bạn.',
+      email: 'Vui lòng kiểm tra lại địa chỉ email của bạn.',
+      joining: 'Đang tham gia…',
+      failed: 'Xin lỗi, chưa gửi được. Vui lòng thử lại, hoặc gửi email đến <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>.',
+    },
+    ja: {
+      name: 'お名前を入力してください。',
+      email: 'メールアドレスをご確認ください。',
+      joining: '登録中…',
+      failed: '申し訳ありません、送信できませんでした。もう一度お試しいただくか、<a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a> までメールしてください。',
+    },
+    ko: {
+      name: '이름을 알려 주세요.',
+      email: '이메일 주소를 확인해 주세요.',
+      joining: '등록 중…',
+      failed: '죄송합니다, 전송되지 않았습니다. 다시 시도하시거나 <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>로 이메일을 보내 주세요.',
+    },
+    th: {
+      name: 'กรุณาบอกชื่อของคุณ',
+      email: 'กรุณาตรวจสอบที่อยู่อีเมลของคุณ',
+      joining: 'กำลังเข้าร่วม…',
+      failed: 'ขออภัย ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรืออีเมลถึง <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>',
+    },
+    id: {
+      name: 'Tolong beri tahu kami namamu.',
+      email: 'Tolong periksa alamat emailmu.',
+      joining: 'Sedang bergabung…',
+      failed: 'Maaf, belum berhasil terkirim. Coba lagi, atau kirim email ke <a href="mailto:hello@setl.nz?subject=SETL%20iPhone%20list">hello@setl.nz</a>.',
+    },
   };
   var MSG = MESSAGES[document.documentElement.lang] || MESSAGES.en;
 
@@ -311,7 +353,7 @@ if (window.top !== window.self) {
         option.textContent = PA_MONTHS[date.getMonth()] + ' ' + date.getFullYear();
       } else {
         try {
-          option.textContent = date.toLocaleDateString(pageLang === 'en' ? 'en-NZ' : pageLang, { month: 'long', year: 'numeric' });
+          option.textContent = date.toLocaleDateString(pageLang === 'en' ? 'en-NZ' : pageLang + '-u-ca-gregory', { month: 'long', year: 'numeric' });
         } catch (e) {
           option.textContent = label;
         }
