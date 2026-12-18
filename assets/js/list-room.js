@@ -1,5 +1,5 @@
 // setl.nz/list-your-room: the two ways a landlord, host family or hostel can offer a room.
-//   Quick: name, phone, city, type. SETL calls back and does the rest.
+//   Quick: name, phone, email, city, type. SETL gets in touch and does the rest.
 //   Full:  details, rules and up to 8 photos.
 // Rows go to SETL's private room_listings table (Supabase). Visitors can only ADD rows and
 // upload new photos; nobody can read them back from the website. The database then emails
@@ -138,8 +138,10 @@
     var f = quick.elements;
     var name = value(quick, 'contact');
     var phone = value(quick, 'phone');
+    var email = value(quick, 'email');
     if (!name) return showError(quick, 'Please add your name.', f.contact);
     if (!PHONE.test(phone)) return showError(quick, 'Please check your phone number.', f.phone);
+    if (!EMAIL.test(email)) return showError(quick, 'Please check your email address.', f.email);
     if (value(quick, 'hp_leave_empty')) return finish(quick, name); // a bot filled the hidden field
 
     var button = quick.querySelector('.lr-submit');
@@ -150,6 +152,7 @@
       kind: 'quick',
       contact_name: name,
       phone: phone,
+      email: email,
       city: value(quick, 'city') || null,
       suburb: value(quick, 'suburb') || null,
       place_type: value(quick, 'place_type') || null,
@@ -456,7 +459,7 @@
       .then(
         function () {
           done.querySelector('[data-done-text]').textContent =
-            'One of the founders will call you soon to arrange a visit' +
+            'One of the founders will contact you soon' +
             (photos.length ? ', and we already have your photos.' : '.');
           finish(full, name);
         },

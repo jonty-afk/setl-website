@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>List your room with SETL · For landlords and host families</title>
-  <meta name="description" content="Have a spare room, a homestay, a flat or long-stay beds? List it with SETL. We visit, take the photos and write the listing." />
+  <meta name="description" content="Have a spare room, a homestay, a flat or long-stay beds? List it with SETL. Send us your photos and we write the listing." />
   <link rel="canonical" href="https://setl.nz/list-your-room/" />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0A5BFF" />
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SETL" />
   <meta property="og:title" content="List your room with SETL · For landlords and host families" />
-  <meta property="og:description" content="Have a spare room, a homestay, a flat or long-stay beds? List it with SETL. We visit, take the photos and write the listing." />
+  <meta property="og:description" content="Have a spare room, a homestay, a flat or long-stay beds? List it with SETL. Send us your photos and we write the listing." />
   <meta property="og:url" content="https://setl.nz/list-your-room/" />
   <meta property="og:image" content="https://setl.nz/assets/img/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -76,9 +76,9 @@
     <div class="lr-hero-copy">
       <p class="eyebrow eyebrow--light">For landlords, host families and hostels</p>
       <h1>Your spare room. Students we&rsquo;ve already checked.</h1>
-      <p class="lead">List a room, a flat, a homestay or long-stay beds with SETL. We visit, take the photos and write the listing, and we only introduce students whose documents we have checked.</p>
+      <p class="lead">List a room, a flat, a homestay or long-stay beds with SETL. Send us your photos and details, we write the listing, and we only introduce students whose documents we have checked.</p>
       <ul class="lr-ticks">
-        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Nothing goes live until we have visited and you have said yes</li>
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Nothing goes live until you have seen it and said yes</li>
         <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>You set the rent and choose who stays</li>
         <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Rent and bond go straight to you, never through us</li>
       </ul>
@@ -99,7 +99,7 @@
       <!-- Quick request: SETL does the rest. -->
       <div class="lr-tabpanel" role="tabpanel" id="panel-quick" aria-labelledby="tab-quick">
         <form class="lr-form" data-lr="quick" data-endpoint="https://ozolfqmptcpiuacbvssy.supabase.co" data-key="sb_publishable_y_thPPHE8sic3YQtCs-EeA_pjM5WtSy" novalidate>
-          <p class="lr-intro">Leave your name and number. We&rsquo;ll call you, visit, take the photos and write the listing for you.</p>
+          <p class="lr-intro">Leave your name, number and email. We&rsquo;ll contact you and write the listing from your photos and details.</p>
           <div class="lr-grid">
             <label class="lr-field">
               <span>Your name</span>
@@ -108,6 +108,10 @@
             <label class="lr-field">
               <span>Phone</span>
               <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="021 123 4567" />
+            </label>
+            <label class="lr-field lr-field--wide">
+              <span>Email</span>
+              <input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" />
             </label>
             <label class="lr-field">
               <span>City</span>
@@ -154,10 +158,10 @@
         </form>
       </div>
 
-      <!-- Full listing: details and photos now; SETL still visits before anything goes live. -->
+      <!-- Full listing: details and photos now; the lister approves before anything goes live. -->
       <div class="lr-tabpanel" role="tabpanel" id="panel-full" aria-labelledby="tab-full" hidden>
         <form class="lr-form" data-lr="full" data-endpoint="https://ozolfqmptcpiuacbvssy.supabase.co" data-key="sb_publishable_y_thPPHE8sic3YQtCs-EeA_pjM5WtSy" novalidate>
-          <p class="lr-intro">Add the details and a few photos. We still visit before anything is shown to students, and you approve the final listing.</p>
+          <p class="lr-intro">Add the details and a few photos. You approve the final listing before anything is shown to students.</p>
 
           <h3 class="lr-step"><span>1</span>About you</h3>
           <fieldset class="lr-choice">
@@ -214,7 +218,7 @@
               <input name="suburb" type="text" autocomplete="address-level3" maxlength="80" required placeholder="e.g. Mt Roskill" />
             </label>
             <label class="lr-field lr-field--wide">
-              <span>Street address <em>Optional, only for our visit. Never shown to students.</em></span>
+              <span>Street address <em>Optional. Never shown to students.</em></span>
               <input name="street" type="text" autocomplete="street-address" maxlength="120" placeholder="e.g. 12 Example Road" />
             </label>
             <label class="lr-field">
@@ -323,7 +327,7 @@
             <article class="lr-preview" aria-hidden="true">
               <div class="lr-preview-photo" data-pv-photo><span>Your photo here</span></div>
               <div class="lr-preview-body">
-                <p class="lr-preview-badge">Visited by SETL <small>after our visit</small></p>
+                <p class="lr-preview-badge">Listed with SETL</p>
                 <h4 data-pv-title>A room in Auckland</h4>
                 <p class="lr-preview-price"><strong data-pv-rent>&#36;&mdash;</strong> a week</p>
                 <ul class="lr-preview-tags" data-pv-tags></ul>
@@ -347,10 +351,10 @@
       <div class="lr-done" tabindex="-1" hidden>
         <span class="lr-done-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <h3 data-done-title>Thanks, we&rsquo;ve got your room.</h3>
-        <p data-done-text>One of the founders will call you soon to arrange a visit.</p>
+        <p data-done-text>One of the founders will contact you soon.</p>
         <ol class="lr-done-next">
-          <li>We call you and arrange a time to visit</li>
-          <li>We take the photos and write the listing</li>
+          <li>We get in touch about your room</li>
+          <li>We write the listing from your photos and details</li>
           <li>You check it and say yes before it goes live</li>
         </ol>
         <button class="btn btn-ghost lr-again" type="button" data-again>List another room</button>
@@ -374,8 +378,8 @@
       </li>
       <li class="reveal">
         <span class="lr-flow-num">2</span>
-        <h3>We visit</h3>
-        <p>We see the place, take good photos and check what you&rsquo;re offering, so students know exactly what they get.</p>
+        <h3>Photos and details</h3>
+        <p>You send us clear photos, the rent and when it&rsquo;s free, so students know exactly what they get.</p>
       </li>
       <li class="reveal">
         <span class="lr-flow-num">3</span>
@@ -416,8 +420,8 @@
       </article>
       <article class="card feature reveal">
         <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 011 1v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.6"/></svg></span>
-        <h3>Photos and listing done for you</h3>
-        <p>No ad to write, no photos to take. We do it on our visit and you check it.</p>
+        <h3>Listing written for you</h3>
+        <p>No ad to write. Send us your photos, we write it and you check it.</p>
       </article>
       <article class="card feature reveal">
         <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
@@ -446,7 +450,7 @@
       </details>
       <details class="reveal">
         <summary>Who sees my details and photos?</summary>
-        <p>Only the SETL team. Nothing is shown to students until we have visited and you have approved the listing. Your street address is never shown to students.</p>
+        <p>Only the SETL team. Nothing is shown to students until you have approved the listing. Your street address is never shown to students.</p>
       </details>
       <details class="reveal">
         <summary>Do I have to take every student you send?</summary>
@@ -458,7 +462,7 @@
       </details>
       <details class="reveal">
         <summary>I&rsquo;m not good with forms. Can you just do it?</summary>
-        <p>Yes. Choose &ldquo;We do everything&rdquo; at the top of this page and leave your number, or email <a href="mailto:hello@setl.nz?subject=A%20room%20for%20SETL%20students">hello@setl.nz</a>. We&rsquo;ll call you and take it from there.</p>
+        <p>Yes. Choose &ldquo;We do everything&rdquo; at the top of this page and leave your number and email, or write to <a href="mailto:hello@setl.nz?subject=A%20room%20for%20SETL%20students">hello@setl.nz</a>. We&rsquo;ll get in touch and take it from there.</p>
       </details>
       <details class="reveal">
         <summary>Which cities?</summary>
@@ -527,7 +531,7 @@
   </footer>
 
   <script src="/assets/js/site.js?v=d7f5c26037" defer></script>
-  <script src="/assets/js/list-room.js?v=6cd173bd55" defer></script>
+  <script src="/assets/js/list-room.js?v=6b774dd4b9" defer></script>
   <!-- Cloudflare Web Analytics: counts visits, no cookies, no personal data -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ef184c55458d4192b7419ffa620f441f"}'></script>
 </body>
