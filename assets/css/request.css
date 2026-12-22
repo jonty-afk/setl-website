@@ -1,0 +1,411 @@
+/* "Can't use Google Play? Request here": the line on each home page, the bold button on the
+   Chinese home page, the request form (/request/ and /zh/china/) and the page for students in China. */
+
+/* ---- Home page: the small line under the Google Play button (every language but Chinese). */
+.gp-alt {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.gp-alt a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+}
+.gp-alt a:hover {
+  text-decoration-color: #fff;
+}
+
+/* ---- Chinese home page: a big, clear button in its place. */
+.gp-cn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0 0;
+  padding: 14px 20px 14px 14px;
+  border-radius: 18px;
+  background: #fff;
+  color: #071433;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(2, 20, 80, 0.35);
+  border: 2px solid #ffd23f;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.gp-cn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(2, 20, 80, 0.42);
+}
+.gp-cn-badge {
+  flex: none;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #ffd23f;
+  color: #071433;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+.gp-cn-text {
+  display: grid;
+  gap: 2px;
+  line-height: 1.35;
+}
+.gp-cn-text strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+.gp-cn-text span {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0a5bff;
+}
+
+/* ---- The request form (light card on a light page). */
+.req-card {
+  margin-top: 28px;
+  padding: 28px;
+  border-radius: var(--radius, 22px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+.req-fields {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .req-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.req-field {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.req-field em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+}
+.req-field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+}
+.req-field input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(10, 91, 255, 0.18);
+}
+.req-field input[aria-invalid='true'] {
+  border-color: #e5484d;
+}
+.req-needs {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .req-needs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .req-needs legend {
+    grid-column: 1 / -1;
+  }
+}
+.req-needs legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.req-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  font-size: 15.5px;
+  cursor: pointer;
+}
+.req-check:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--chip);
+}
+.req-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+  flex: none;
+}
+.req-msg {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(229, 72, 77, 0.1);
+  border: 1px solid rgba(229, 72, 77, 0.4);
+  font-size: 15px;
+}
+.req-text[hidden] {
+  display: none;
+}
+.req-send {
+  display: flex;
+  width: 100%;
+  margin-top: 22px;
+}
+.req-send[disabled] {
+  opacity: 0.75;
+  cursor: progress;
+  transform: none;
+}
+.req-pay {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  font-size: 15px;
+}
+.req-fine {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: center;
+}
+.req-done {
+  padding: 12px 0;
+  text-align: center;
+}
+.req-done:focus {
+  outline: none;
+}
+.req-done .ea-tick {
+  background: var(--blue);
+  color: #fff;
+}
+.req-done h3 {
+  margin: 16px 0 6px;
+  font-size: 24px;
+}
+.req-done p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Numbered steps above the form. */
+.req-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: req;
+  display: grid;
+  gap: 14px;
+}
+.req-steps li {
+  counter-increment: req;
+  position: relative;
+  padding-left: 48px;
+  min-height: 34px;
+  color: var(--muted);
+}
+.req-steps li::before {
+  content: counter(req);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+}
+.req-steps strong {
+  display: block;
+  color: var(--ink);
+}
+
+/* ---- The page for students in China (/zh/china/). */
+html[lang='zh'] body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', 'Noto Sans CJK SC', 'Segoe UI', Roboto, Arial, sans-serif;
+}
+.cn-hero h1 {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.cn-cta {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.cn-listings-note {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 15px;
+}
+.req-go {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.req-listings {
+  margin-top: 6px;
+}
+.cn-hero-note {
+  margin: 16px auto 0;
+  max-width: 520px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.cn-section--soft {
+  background: var(--bg-soft);
+}
+.cn-head {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.cn-head h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.4vw, 38px);
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.cn-grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 700px) {
+  .cn-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1020px) {
+  .cn-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cn-grid--trust {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.cn-card {
+  padding: 24px;
+}
+.cn-card h3 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.cn-ico + h3 {
+  margin-top: 14px;
+}
+.cn-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--chip);
+  color: var(--blue);
+}
+.cn-ico svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cn-price {
+  text-align: center;
+}
+.cn-amount {
+  margin: 6px 0 0;
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.cn-amount span {
+  display: block;
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.cn-cny {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.cn-list {
+  margin: 22px auto 0;
+  text-align: left;
+}
+.cn-terms {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* /zh/wechat/: the founders' WeChat cards. */
+.wc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.wc-card {
+  text-align: center;
+}
+.wc-photo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--blue-900, #0b2f8a);
+  color: #fff;
+  font-weight: 700;
+}
+.wc-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wc-role {
+  margin-top: -6px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.wc-id {
+  margin-top: 14px;
+  font-size: 17px;
+}
+.wc-how {
+  font-size: 15px;
+  opacity: 0.85;
+}
