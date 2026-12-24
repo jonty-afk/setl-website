@@ -812,6 +812,11 @@ if (window.top !== window.self) {
     if (v >= 10) return Math.round(v);
     return Math.round(v * 10) / 10;
   }
+  var ZH = document.documentElement.lang === 'zh';
+  // The currency's name in Chinese, or its code where the browser cannot say it.
+  function currencyNameZh(code) {
+    try { return new Intl.DisplayNames(['zh-CN'], { type: 'currency' }).of(code); } catch (e) { return code; }
+  }
   function plain(n) { return '$' + n.toLocaleString('en-NZ'); }
   function fmt(n, code) {
     var c = info[code];
@@ -833,7 +838,7 @@ if (window.top !== window.self) {
         el.classList.add('nzd-both');
         el.textContent = text;
         var small = document.createElement('small');
-        small.textContent = 'about, you pay NZ' + plain(from);
+        small.textContent = (ZH ? '约合，实际支付 NZ' : 'about, you pay NZ') + plain(from);
         el.appendChild(small);
       } else {
         el.classList.remove('nzd-both');
@@ -849,15 +854,18 @@ if (window.top !== window.self) {
       } else {
         note.hidden = false;
         note.textContent = '';
+        var rate = (rates[code] < 10 ? rates[code].toFixed(2) : Math.round(rates[code] * 100) / 100).toLocaleString('en-US');
         note.append(
-          'Shown in ' + info[code].n + ' as an estimate, using 1 NZ$ = ' + (rates[code] < 10 ? rates[code].toFixed(2) : Math.round(rates[code] * 100) / 100).toLocaleString('en-US') +
-          ' ' + code + ' (rate of ' + ratesDate + '). You pay in NZ dollars, so the final amount in your own money can differ a little. Rates by '
+          ZH
+            ? '以' + currencyNameZh(code) + '显示的金额仅为估算，按 1 NZ$ = ' + rate + ' ' + code + ' 计算（汇率日期 ' + ratesDate + '）。你以新西兰元付款，折合本币的最终金额可能略有差异。汇率来自 '
+            : 'Shown in ' + info[code].n + ' as an estimate, using 1 NZ$ = ' + rate +
+              ' ' + code + ' (rate of ' + ratesDate + '). You pay in NZ dollars, so the final amount in your own money can differ a little. Rates by '
         );
         var a = document.createElement('a');
         a.href = 'https://www.exchangerate-api.com';
         a.rel = 'noopener';
         a.textContent = 'Exchange Rate API';
-        note.append(a, '.');
+        note.append(a, ZH ? '。' : '.');
       }
     }
   }
@@ -919,6 +927,11 @@ if (window.top !== window.self) {
   var checked = [fields.ask_name, fields.ask_email];
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   var mailto = form.getAttribute('data-mailto');
+  var TEXT = document.documentElement.lang === 'zh'
+    ? { name: '请填写你的名字。', email: '请检查你的邮箱地址。', sending: '发送中…', send: '发送',
+        failed: '抱歉，没有发送成功。请直接发邮件到', after: '。' }
+    : { name: 'Please add your name.', email: 'Please check your email address.', sending: 'Sending…', send: 'Send',
+        failed: 'Sorry, that didn&rsquo;t go through. Please email us at', after: ' instead.' };
 
   function open() {
     if (typeof dialog.showModal === 'function') dialog.showModal();
@@ -972,12 +985,12 @@ if (window.top !== window.self) {
     var name = fields.ask_name.value.trim();
     var email = fields.ask_email.value.trim();
     var arrival = fields.ask_arrival.value.trim();
-    if (!name) return showError('Please add your name.', fields.ask_name);
-    if (!EMAIL.test(email)) return showError('Please check your email address.', fields.ask_email);
+    if (!name) return showError(TEXT.name, fields.ask_name);
+    if (!EMAIL.test(email)) return showError(TEXT.email, fields.ask_email);
     if (fields.hp_leave_empty.value) return finish(email); // a bot filled the hidden field
 
     send.disabled = true;
-    send.textContent = 'Sending…';
+    send.textContent = TEXT.sending;
     fetch(form.dataset.endpoint + '/rest/v1/listing_enquiries', {
       method: 'POST',
       headers: {
@@ -998,13 +1011,11 @@ if (window.top !== window.self) {
         throw new Error('status ' + res.status);
       })
       .catch(function () {
-        showError(
-          'Sorry, that didn&rsquo;t go through. Please email us at <a href="' + mailto + '">hello@setl.nz</a> instead.',
-        );
+        showError(TEXT.failed + ' <a href="' + mailto + '">hello@setl.nz</a>' + TEXT.after);
       })
       .then(function () {
         send.disabled = false;
-        send.textContent = 'Send';
+        send.textContent = TEXT.send;
       });
   });
 })();
@@ -1073,23 +1084,24 @@ if (window.top !== window.self) {
   }
 
   // The viewer, built once.
-  var title = gallery.getAttribute('data-title') || 'this place';
-  var box = el('div', 'pv', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Photos of ' + title });
+  var ZH = document.documentElement.lang === 'zh';
+  var title = gallery.getAttribute('data-title') || (ZH ? '这处房源' : 'this place');
+  var box = el('div', 'pv', { role: 'dialog', 'aria-modal': 'true', 'aria-label': ZH ? title + '的照片' : 'Photos of ' + title });
   box.hidden = true;
   var shade = el('div', 'pv-shade');
   var ambient = el('div', 'pv-ambient');
   var stage = el('div', 'pv-stage');
-  var closeBtn = el('button', 'pv-btn pv-close', { type: 'button', 'aria-label': 'Close photos' });
+  var closeBtn = el('button', 'pv-btn pv-close', { type: 'button', 'aria-label': ZH ? '关闭照片' : 'Close photos' });
   closeBtn.appendChild(icon('M6 6l12 12M18 6 6 18'));
-  var prevBtn = el('button', 'pv-btn pv-nav pv-prev', { type: 'button', 'aria-label': 'Previous photo' });
+  var prevBtn = el('button', 'pv-btn pv-nav pv-prev', { type: 'button', 'aria-label': ZH ? '上一张' : 'Previous photo' });
   prevBtn.appendChild(icon('m15 18-6-6 6-6'));
-  var nextBtn = el('button', 'pv-btn pv-nav pv-next', { type: 'button', 'aria-label': 'Next photo' });
+  var nextBtn = el('button', 'pv-btn pv-nav pv-next', { type: 'button', 'aria-label': ZH ? '下一张' : 'Next photo' });
   nextBtn.appendChild(icon('m9 18 6-6-6-6'));
   var count = el('span', 'pv-count', { 'aria-live': 'polite' });
   var cap = el('p', 'pv-cap');
   var thumbs = el('div', 'pv-thumbs');
   photos.forEach(function (ph, i) {
-    var t = el('button', 'pv-thumb', { type: 'button', 'aria-label': 'Photo ' + (i + 1) });
+    var t = el('button', 'pv-thumb', { type: 'button', 'aria-label': (ZH ? '照片 ' : 'Photo ') + (i + 1) });
     var im = el('img', '', { src: ph.src, alt: '', loading: 'lazy', draggable: 'false' });
     t.appendChild(im);
     t.addEventListener('click', function () {

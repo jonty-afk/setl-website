@@ -6327,3 +6327,11 @@ html[lang='vi'] .brand-word {
     padding: 8px 14px;
   }
 }
+
+/* Chinese headings: a clause moves to the next line whole instead of splitting a word. */
+.zh-nb { display: inline-block; }
+/* SETL Connect: the one-line pointer under "What you get" on the home page. */
+.connect-teaser {
+  margin-top: 16px;
+  text-align: center;
+}

@@ -13,7 +13,7 @@
       var code = links[i].getAttribute('hreflang');
       if (code !== 'x-default') alternates[code] = new URL(links[i].href).pathname;
     }
-    if (!alternates.hi) return; // this page has no translation
+    if (!Object.keys(alternates).length) return; // this page has no translation
     var OFFERED = { hi: 1, pa: 1, zh: 1, es: 1, pt: 1, vi: 1, ja: 1, ko: 1, th: 1, id: 1 };
 
     var choice = null;
