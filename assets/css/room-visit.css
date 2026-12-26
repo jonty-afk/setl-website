@@ -1,0 +1,23 @@
+/* Room Visit page. The form and the numbered steps reuse request.css. */
+.rv-cta { margin: 28px 0 0; }
+.rv-note { margin: 14px 0 0; font-size: 15px; color: rgba(255, 255, 255, 0.85); }
+.req-field select {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+}
+.req-field select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(10, 91, 255, 0.18); }
+@media (min-width: 640px) { .rv-wide { grid-column: 1 / -1; } }
+.rv-preview { margin-top: 14px !important; color: var(--blue) !important; }
+.rv-prices { margin: 22px 0 0; font-size: 19px; color: #fff; }
+.rv-choice { margin: 0 0 20px; padding: 0; border: 0; display: grid; gap: 10px; }
+.rv-choice legend { padding: 0; margin-bottom: 10px; font-size: 15px; font-weight: 600; }
+@media (min-width: 640px) { .rv-choice { grid-template-columns: 1fr 1fr; } .rv-choice legend { grid-column: 1 / -1; } }
+.req-field[hidden] { display: none; }

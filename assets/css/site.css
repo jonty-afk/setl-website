@@ -1701,7 +1701,7 @@ body.page-brand .section:first-of-type {
     gap: 48px;
   }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .nav-toggle {
     display: block;
   }
@@ -3507,7 +3507,7 @@ body.inner .site-header .site-nav a.nav-cta:hover {
 .header-wa {
   display: none;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   /* Phone: the symbol sits in the top bar beside the menu button... */
   .header-wa {
     display: inline-flex;
@@ -6045,7 +6045,7 @@ html[data-glass='none'] body.inner .site-header,
 html[data-glass='none'] .site-header.menu-open {
   background: var(--bg);
 }
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   html[data-glass='none'] .site-nav {
     background: var(--bg);
   }
@@ -6178,14 +6178,14 @@ body.inner .lang-switch[open] summary {
   font-weight: 750;
   color: var(--link);
 }
-@media (min-width: 1121px) {
+@media (min-width: 1201px) {
   /* Desktop: the button sits after the menu links. */
   .lang-switch {
     order: 3;
     margin-left: -12px;
   }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .lang-switch {
     margin-right: 0;
   }
@@ -6313,7 +6313,7 @@ html[lang='vi'] .brand-word {
 }
 
 /* Menu links in the translated pages stay on one line; the words are longer than English. */
-@media (min-width: 1121px) {
+@media (min-width: 1201px) {
   html:not([lang='en']) .site-nav {
     gap: 2px;
   }
@@ -6334,4 +6334,117 @@ html[lang='vi'] .brand-word {
 .connect-teaser {
   margin-top: 16px;
   text-align: center;
+}
+
+/* Pricing page (English): two Room Visit cards, then the full package across the page. */
+.pk {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 980px;
+  margin-inline: auto;
+}
+.pk .package {
+  display: flex;
+  flex-direction: column;
+}
+.pk .package-top {
+  min-height: 34px;
+}
+.pk .tick-list {
+  max-width: none;
+}
+.pk .pk-buy {
+  margin: auto 0 0;
+  padding-top: 26px;
+}
+.pk .pk-buy .btn {
+  width: 100%;
+}
+.pk-save {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--link);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pk .pk-full {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  gap: 40px;
+}
+.pk-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pk .pk-main .pk-buy {
+  margin: 0;
+}
+.pk .pk-alt {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  text-align: center;
+}
+.pk-parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 26px;
+  align-content: center;
+}
+.pk-parts li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.pk-ico {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--chip);
+  color: var(--link);
+}
+.pk-ico .ico {
+  width: 21px;
+  height: 21px;
+}
+.pk-parts strong {
+  display: block;
+  line-height: 1.35;
+}
+.pk-parts strong + span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.pk-parts .soon-tag {
+  margin-left: 4px;
+  font-size: 10.5px;
+  padding: 2px 8px;
+}
+@media (max-width: 900px) {
+  .pk .pk-full {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+@media (max-width: 680px) {
+  .pk {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .pk-parts {
+    grid-template-columns: 1fr;
+  }
 }

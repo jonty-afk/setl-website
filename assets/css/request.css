@@ -409,3 +409,15 @@ html[lang='zh'] body {
   font-size: 15px;
   opacity: 0.85;
 }
+
+/* Two price cards on /zh/china/: room visits, then the package. */
+.cn-price + .cn-price {
+  margin-top: 20px;
+}
+.cn-price .cn-amount + .cn-amount {
+  margin-top: 18px;
+}
+.cn-price .cn-amount {
+  font-size: 40px;
+  color: var(--ink);
+}
