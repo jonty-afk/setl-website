@@ -6470,3 +6470,63 @@ html[lang='vi'] .brand-word {
 .pk .pk-full .pk-parts > li:not(:has(.pk-lines)) { grid-column: 1 / -1; }
 @media (max-width: 900px) { .pk .pk-full .pk-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .pk .pk-full .pk-parts { grid-template-columns: minmax(0, 1fr); } }
+
+/* The top menu with Jobs in it: Jobs first and bold. On a computer Support is in the footer only, and
+   every link stays on one line. */
+.site-nav a.nav-jobs {
+  opacity: 1;
+  font-weight: 750;
+}
+@media (min-width: 1201px) {
+  .site-nav a.nav-jobs {
+    position: relative;
+  }
+  .site-nav a.nav-jobs::after {
+    content: '';
+    position: absolute;
+    right: 9px;
+    bottom: 3px;
+    left: 9px;
+    height: 2px;
+    border-radius: 2px;
+    background: #e9c46a;
+  }
+  /* On the jobs page only Jobs is underlined, so it is clear where you are. */
+  .site-nav a.nav-jobs[aria-current='page'] ~ .nav-glow .nav-glow-word::after {
+    display: none;
+  }
+}
+@media (min-width: 1201px) {
+  .site-nav a {
+    white-space: nowrap;
+  }
+  .site-nav a.nav-support {
+    display: none;
+  }
+}
+@media (min-width: 1201px) {
+  .site-nav {
+    gap: 2px;
+  }
+  .site-nav a:not(.nav-cta, .nav-wa) {
+    padding-inline: 9px;
+  }
+}
+
+/* Links in the line under the home page buttons: white, so they can be read on the blue. */
+.hero .fine {
+  font-size: 14.5px;
+  text-wrap: balance;
+}
+.hero .fine a {
+  color: #fff;
+  font-weight: 650;
+}
+
+/* Home page: the SETL Jobs button is a little narrower than "See listings" (on a phone both are full width). */
+@media (min-width: 601px) {
+  .btn-jobs {
+    min-width: 172px;
+    gap: 12px;
+  }
+}
