@@ -6452,20 +6452,21 @@ html[lang='vi'] .brand-word {
 /* The lines under each stage of the full package */
 .pk-parts .pk-lines { margin: .35rem 0 0; padding-left: 1.1rem; list-style: disc; }
 .pk-parts .pk-lines li { display: list-item; margin: .2rem 0; }
-/* Full package: price across the top, then one box per stage, side by side. */
+/* Full package: price across the top, then one box per stage that opens on tap. */
 .pk .pk-full { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .pk .pk-full .pk-main { width: 100%; max-width: 420px; margin-inline: auto; text-align: center; }
 .pk .pk-full .package-top { display: flex; justify-content: center; align-items: center; gap: 14px; }
 .pk .pk-full .package-price { justify-content: center; }
-.pk .pk-full .pk-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-content: start; align-items: stretch; }
-.pk .pk-full .pk-parts > li { grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px 12px; padding: 18px; border: 1px solid var(--chip); border-radius: 16px; }
+.pk .pk-full .pk-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-content: start; align-items: start; }
+.pk .pk-full .pk-parts > li { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 16px; border: 1px solid var(--chip); border-radius: 16px; }
 .pk .pk-full .pk-ico { width: 34px; height: 34px; border-radius: 10px; }
-.pk .pk-full .pk-parts > li > span:last-child { display: contents; }
-.pk .pk-full .pk-parts strong { align-self: center; }
-.pk .pk-full .pk-lines { grid-column: 1 / -1; margin: 0; padding-left: 1.1rem; font-size: 15px; line-height: 1.45; }
+.pk-stage summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; cursor: pointer; font-weight: 700; list-style: none; }
+.pk-stage summary::-webkit-details-marker { display: none; }
+.pk-stage summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--link); border-bottom: 2px solid var(--link); transform: rotate(45deg); }
+.pk-stage[open] summary::after { transform: rotate(225deg); }
+.pk .pk-full .pk-lines { margin: 10px 0 0; padding-left: 1.1rem; font-size: 15px; line-height: 1.45; }
 .pk .pk-full .pk-lines li { margin: 0 0 .45rem; }
 /* SETL Connect has one sentence, not a list: a strip across the bottom. */
-.pk .pk-full .pk-parts > li:not(:has(.pk-lines)) { grid-column: 1 / -1; grid-template-rows: auto; }
-.pk .pk-full .pk-parts > li:not(:has(.pk-lines)) > span:last-child { display: block; }
+.pk .pk-full .pk-parts > li:not(:has(.pk-lines)) { grid-column: 1 / -1; }
 @media (max-width: 900px) { .pk .pk-full .pk-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .pk .pk-full .pk-parts { grid-template-columns: minmax(0, 1fr); } }
