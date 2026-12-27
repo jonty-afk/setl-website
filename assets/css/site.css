@@ -6448,3 +6448,7 @@ html[lang='vi'] .brand-word {
     grid-template-columns: 1fr;
   }
 }
+
+/* The lines under each stage of the full package */
+.pk-parts .pk-lines { margin: .35rem 0 0; padding-left: 1.1rem; list-style: disc; }
+.pk-parts .pk-lines li { display: list-item; margin: .2rem 0; }
