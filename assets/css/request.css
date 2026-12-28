@@ -409,6 +409,23 @@ html[lang='zh'] body {
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
+.wc-card .wc-mail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #fff;
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: none;
+}
+.wc-mail .wa-ico {
+  width: 84px;
+  height: 84px;
+  fill: currentColor;
+}
+
 .wc-id {
   margin-top: 14px;
   font-size: 17px;
