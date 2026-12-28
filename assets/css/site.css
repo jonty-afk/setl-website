@@ -6471,29 +6471,32 @@ html[lang='vi'] .brand-word {
 @media (max-width: 900px) { .pk .pk-full .pk-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .pk .pk-full .pk-parts { grid-template-columns: minmax(0, 1fr); } }
 
-/* The top menu with Jobs in it: Jobs first and bold. On a computer Support is in the footer only, and
-   every link stays on one line. */
-.site-nav a.nav-jobs {
-  opacity: 1;
-  font-weight: 750;
-}
+/* The top menu on a computer: it sits at the right, beside the language button. Support is in the
+   footer only, and every link stays on one line. */
 @media (min-width: 1201px) {
-  .site-nav a.nav-jobs {
+  .header-row .site-nav {
+    margin-left: auto;
+  }
+  /* The menu and language button reach a little past the page column, towards the right edge. */
+  .header-row .site-nav,
+  .header-row .lang-switch {
     position: relative;
+    left: clamp(0px, calc(50vw - 600px), 64px);
   }
-  .site-nav a.nav-jobs::after {
-    content: '';
-    position: absolute;
-    right: 9px;
-    bottom: 3px;
-    left: 9px;
-    height: 2px;
-    border-radius: 2px;
-    background: #e9c46a;
+  /* The logo moves out by the same amount, so both sides of the header have the same gap. */
+  .header-row .brand {
+    position: relative;
+    left: calc(-1 * clamp(0px, calc(50vw - 600px), 64px));
   }
-  /* On the jobs page only Jobs is underlined, so it is clear where you are. */
-  .site-nav a.nav-jobs[aria-current='page'] ~ .nav-glow .nav-glow-word::after {
-    display: none;
+  .header-row .site-nav a:not(.nav-cta, .nav-wa) {
+    font-size: clamp(16px, 1.35vw, 17px);
+  }
+  .header-row .site-nav .nav-cta {
+    font-size: 16px;
+  }
+  /* Translated menus have longer words, so they stay a step smaller. */
+  html:not([lang='en']) .header-row .site-nav a:not(.nav-cta, .nav-wa) {
+    font-size: clamp(14.5px, 1.2vw, 16px);
   }
 }
 @media (min-width: 1201px) {
